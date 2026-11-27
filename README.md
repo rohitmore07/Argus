@@ -1,6 +1,6 @@
-# PR Sentinel — AI-Powered GitHub Pull Request Review Agent
+# Argus - AI-Powered GitHub Pull Request Review Agent
 
-**PR Sentinel** is a full-stack, production-oriented automated code review platform that connects to GitHub repositories via OAuth and verified webhooks, analyzes Pull Request diffs through a coordinated multi-agent Google Gemini AI engine + deterministic static security scanner, posts grounded inline review comments and structured summaries directly on GitHub Pull Requests, and persists all telemetry and findings in **MongoDB Atlas** using **Mongoose ODM**.
+**Argus** is a full-stack, production-oriented automated code review platform that connects to GitHub repositories via OAuth and verified webhooks, analyzes Pull Request diffs through a coordinated multi-agent Google Gemini AI engine + deterministic static security scanner, posts grounded inline review comments and structured summaries directly on GitHub Pull Requests, and persists all telemetry and findings in **MongoDB Atlas** using **Mongoose ODM**.
 
 ---
 
@@ -92,7 +92,7 @@ node -e "console.log('TOKEN_ENCRYPTION_KEY=' + require('crypto').randomBytes(32)
   GITHUB_WEBHOOK_PUBLIC_URL=https://your-public-domain.example.com/api/webhooks/github
   GITHUB_WEBHOOK_SECRET=your-strong-webhook-secret
   ```
-- When `GITHUB_WEBHOOK_PUBLIC_URL` is configured, connecting a repository in PR Sentinel automatically registers the repository webhook with `pull_request` events and an encrypted per-repository secret.
+- When `GITHUB_WEBHOOK_PUBLIC_URL` is configured, connecting a repository in Argus automatically registers the repository webhook with `pull_request` events and an encrypted per-repository secret.
 - You can also configure the webhook manually on GitHub (**Repository Settings → Webhooks**):
   - Payload URL: `https://<your-host>/api/webhooks/github`
   - Content type: `application/json`
@@ -197,4 +197,4 @@ npm run build
 2. **Database**: Provision **MongoDB Atlas** with IP allowlist / VPC peering and TLS enabled (`mongodb+srv://...`).
 3. **Redis**: Provision managed Redis (e.g., Upstash / Redis Cloud with TLS `rediss://...`) for BullMQ reliability.
 4. **Reverse Proxy**: Terminate HTTPS in front of Next.js (port 3000) and Express (port 4000). Set `FRONTEND_URL`, `BACKEND_URL`, `GITHUB_CALLBACK_URL`, and `GITHUB_WEBHOOK_PUBLIC_URL` to your HTTPS domain.
-5. **Never auto-approve/merge**: PR Sentinel enforces `COMMENT` and `REQUEST_CHANGES` events only in `GitHubClient.createPullRequestReview` and never approves or merges pull requests.
+5. **Never auto-approve/merge**: Argus enforces `COMMENT` and `REQUEST_CHANGES` events only in `GitHubClient.createPullRequestReview` and never approves or merges pull requests.
